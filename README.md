@@ -1,0 +1,146 @@
+<div align="center">
+
+<!-- Banner goes here: ![Social banner](screenshots/pomodoro-social-banner.jpg) -->
+
+# 🍅 Pomodoro
+
+**A bright focus timer on your Stream Dock keys and knobs: work, take a break, repeat, without a window on the screen**
+
+Works with Ajazz AKP03E and Stream Dock. There are also versions for [Elgato Stream Deck](elgato) and [Ulanzi decks](ulanzi), both in beta.
+
+[![Download](https://img.shields.io/badge/⬇_Download-ZIP-2ecc71?style=for-the-badge)](https://github.com/cherry-terry/ajazz-pomodoro/releases/latest)
+[![Live demo](https://img.shields.io/badge/▶_Live_demo-deck.k10pixel.com-f3fe39?style=for-the-badge)](https://deck.k10pixel.com/?app=pomodoro)
+[![Downloads](https://img.shields.io/github/downloads/cherry-terry/ajazz-pomodoro/total?style=for-the-badge&label=downloads&color=2ecc71)](https://github.com/cherry-terry/ajazz-pomodoro/releases)
+[![Report a problem](https://img.shields.io/badge/Report_a_problem-GitHub-ff6b5e?style=for-the-badge)](https://github.com/cherry-terry/ajazz-pomodoro/issues/new)
+
+![Device](https://img.shields.io/badge/device-Ajazz_AKP03E_%7C_any_Stream_Dock-3ddc84)
+![Platform](https://img.shields.io/badge/platform-Windows_10%2F11-0078d4)
+![No admin](https://img.shields.io/badge/admin_rights-not_needed-3ddc84)
+[![Elgato](https://img.shields.io/badge/Elgato_Stream_Deck-beta-f3fe39)](elgato)
+[![Ulanzi](https://img.shields.io/badge/Ulanzi-beta-f3fe39)](ulanzi)
+![License](https://img.shields.io/github/license/cherry-terry/ajazz-pomodoro)
+
+<img src="screenshots/keys.png" alt="Pomodoro keys" width="820">
+
+</div>
+
+---
+
+## ✨ Features
+
+- ⏱️ **Four timer looks**: Block, Minutes, Track and Dial, with an icon or a word for the session.
+- 🎛️ **Keys and knobs**: tap to start or pause, turn a knob to add or remove a minute.
+- 🔁 **The whole cycle**: focus, short breaks and a long rest. Every length can be changed.
+- 📊 **Today and Week**: finished focus sessions, a daily goal and the last 7 days.
+- 🔔 **Sounds**: three melodies for the end of a session and an optional pop on key presses.
+- 💾 **Keeps going**: the timer survives page switches, unplugging the device and restarting Stream Dock.
+
+## 📖 How it works
+
+Work for 25 minutes, rest for 5. After four focus sessions take a longer rest, then start again.
+
+<img src="screenshots/guide.png" alt="How to read the timer key, one cycle, colours and icons" width="820">
+
+The dots on the **Today** key are different: they show today's finished sessions against your daily goal. On the **Week** key the red bar is today and the number is the total for 7 days.
+
+## 🖥️ Supported devices
+
+| Device | Download | Status |
+|---|---|---|
+| Ajazz AKP03E | [Pomodoro-v1.0.0.zip](https://github.com/cherry-terry/ajazz-pomodoro/releases/latest/download/Pomodoro-v1.0.0.zip) | ✅ Tested: keys and knobs |
+| Other Ajazz, MiraBox and VSDinside devices with the Stream Dock app | [Pomodoro-v1.0.0.zip](https://github.com/cherry-terry/ajazz-pomodoro/releases/latest/download/Pomodoro-v1.0.0.zip) | 🟡 Should work, not tested |
+| Elgato Stream Deck, Stream Deck + with its touch strip | [com.diy.pomodoro.streamDeckPlugin](https://github.com/cherry-terry/ajazz-pomodoro/releases/latest/download/com.diy.pomodoro.streamDeckPlugin) | 🧪 Beta, not tested on a device |
+| Ulanzi D200, D200H, D200X, Dial | [Pomodoro-Ulanzi-beta.zip](https://github.com/cherry-terry/ajazz-pomodoro/releases/latest/download/Pomodoro-Ulanzi-beta.zip) | 🧪 Beta, not tested on a device |
+
+On a device without knobs everything works from the keys, and lengths can be set in the settings.
+
+## 📦 Installation
+
+### Ajazz, MiraBox and VSDinside
+
+> [!IMPORTANT]
+> Quit Stream Dock completely, including the tray icon, before copying files.
+
+1. Download the ZIP from the [latest release](../../releases/latest) and unpack it.
+2. Copy the `com.diy.pomodoro.sdPlugin` folder to
+   `%APPDATA%\HotSpot\StreamDock\plugins\`
+3. Start Stream Dock.
+4. Drag actions from the **Pomodoro** category onto your keys and knobs.
+
+### Elgato Stream Deck (beta)
+
+1. Download [com.diy.pomodoro.streamDeckPlugin](https://github.com/cherry-terry/ajazz-pomodoro/releases/latest/download/com.diy.pomodoro.streamDeckPlugin).
+2. Double-click the file and confirm the installation in the Stream Deck app.
+3. Drag actions from the **Pomodoro** category onto your keys, or onto the dials of a Stream Deck +.
+
+Needs Windows and the Stream Deck app 7.1 or newer.
+
+<img src="screenshots/elgato-touch-strip.png" alt="Four timer looks on the touch strip of Stream Deck +" width="820">
+
+### Ulanzi (beta)
+
+1. Download [Pomodoro-Ulanzi-beta.zip](https://github.com/cherry-terry/ajazz-pomodoro/releases/latest/download/Pomodoro-Ulanzi-beta.zip) and unpack it.
+2. Quit Ulanzi Studio completely.
+3. Copy the `com.ulanzi.diypomodoro.ulanziPlugin` folder to
+   `%APPDATA%\Ulanzi\UlanziDeck\Plugins\`
+4. Start Ulanzi Studio and drag actions from the **Pomodoro** category onto your keys or dials.
+
+Both beta versions were tested on simulated devices only. If something does not work, please [open an issue](https://github.com/cherry-terry/ajazz-pomodoro/issues/new).
+
+## 🎮 Actions
+
+| Action | Key | Knob |
+|---|---|---|
+| **Timer** | Tap: start or pause. Hold: reset. Hold again: back to the first session | Turn: add or remove a minute. Press: start or pause. Hold: reset |
+| **Session Length** | Tap: next one (Focus, Break, Rest) | Turn: change the length. Press: next one |
+| **Skip** | Tap: go to the next session. The colour shows which one | |
+| **Today** | Finished focus sessions and your daily goal | |
+| **Week** | The last 7 days | |
+
+A hold is half a second. Only finished focus sessions count, a skipped one does not.
+
+## ⚙️ Settings
+
+Open any Pomodoro key in Stream Dock. The look and the icon or text belong to that one Timer key, the rest is shared by all keys.
+
+| Setting | Default |
+|---|---|
+| Focus, Break, Rest | 25, 5 and 15 minutes (1 to 90) |
+| Rest after | 4 focus sessions (2 to 6) |
+| Daily goal | 8 sessions (1 to 12) |
+| Start the next session by itself | Off. When on, the timer still waits for a tap after Rest |
+| End of session | Bell, Marimba, Beep or Off |
+| Pop sound on key presses | Off |
+
+After four hours without the timer, a new cycle starts from the first session. A paused timer stays paused.
+
+<details>
+<summary><b>Building the sound helper</b></summary>
+
+`bin\pomosound.exe` plays the sounds without a delay. Source: `source/pomosound.c`
+
+```bash
+python3 -m ziglang cc -target x86_64-windows-gnu -Os -s -municode -o pomosound.exe pomosound.c -lwinmm
+```
+
+</details>
+
+## 🛠️ Troubleshooting
+
+- **No sound**: check the volume in the settings and press **Play end of session**. Sounds use the default Windows output. Your antivirus may have blocked `pomosound.exe`: add the plugin folder to its exclusions.
+- **The plugin is not in the list**: the folder must be `plugins\com.diy.pomodoro.sdPlugin` with `manifest.json` right inside.
+- The log is in `com.diy.pomodoro.sdPlugin\plugin\log\plugin.log`.
+
+## 💻 Requirements
+
+Windows 10 or 11, and Stream Dock 3.10 or newer, Stream Deck 7.1 or newer, or Ulanzi Studio. No admin rights, no account, and nothing is sent to the internet.
+
+## 🌐 More plugins
+
+Try this plugin in the browser and see the others at [deck.k10pixel.com](https://deck.k10pixel.com/).
+
+Something does not work, or you have an idea? [Write to me on GitHub](https://github.com/cherry-terry/ajazz-pomodoro/issues/new): name your device, the plugin version and what happened.
+
+## 📄 License
+
+[MIT](LICENSE). Digits and words are drawn with [Bricolage Grotesque](https://github.com/ateliertriay/bricolage), SIL Open Font License 1.1. Not affiliated with Ajazz, MiraBox, VSDinside, Elgato or Ulanzi.

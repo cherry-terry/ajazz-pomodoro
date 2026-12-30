@@ -1,0 +1,123 @@
+{
+  "Actions": [
+    {
+      "Name": "Timer",
+      "UUID": "com.diy.pomodoro.timer",
+      "Icon": "static/timer.png",
+      "Tooltip": "Pomodoro timer. Tap: start or pause, hold: reset. Knob: turn to add or remove a minute, press to start or pause",
+      "States": [
+        {
+          "Image": "static/timer.png",
+          "ShowTitle": false
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Knob"
+      ],
+      "SupportedInMultiActions": true,
+      "UserTitleEnabled": false,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Session Length",
+      "UUID": "com.diy.pomodoro.length",
+      "Icon": "static/length.png",
+      "Tooltip": "Length of focus, break and rest. Knob: turn to change, press for the next one. Key: tap for the next one",
+      "States": [
+        {
+          "Image": "static/length.png",
+          "ShowTitle": false
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Knob"
+      ],
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Skip",
+      "UUID": "com.diy.pomodoro.skip",
+      "Icon": "static/skip.png",
+      "Tooltip": "Go to the next session: break or focus",
+      "States": [
+        {
+          "Image": "static/skip.png",
+          "ShowTitle": false
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "UserTitleEnabled": false,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Today",
+      "UUID": "com.diy.pomodoro.today",
+      "Icon": "static/today.png",
+      "Tooltip": "Focus sessions finished today",
+      "States": [
+        {
+          "Image": "static/today.png",
+          "ShowTitle": false
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Week",
+      "UUID": "com.diy.pomodoro.week",
+      "Icon": "static/week.png",
+      "Tooltip": "Focus sessions of the last 7 days",
+      "States": [
+        {
+          "Image": "static/week.png",
+          "ShowTitle": false
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    }
+  ],
+  "SDKVersion": 3,
+  "Author": "cherry-terry",
+  "Name": "Pomodoro",
+  "Icon": "static/plugin.png",
+  "CategoryIcon": "static/plugin.png",
+  "Category": "Pomodoro",
+  "CodePathWin": "plugin/index.js",
+  "Description": "Bright focus timer for your Stream Dock: four timer faces, breaks, sounds and a daily goal",
+  "Version": "1.0.0",
+  "URL": "https://github.com/cherry-terry",
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "3.10.188.226"
+  },
+  "Nodejs": {
+    "Version": "20"
+  }
+}

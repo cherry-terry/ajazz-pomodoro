@@ -1,0 +1,128 @@
+{
+  "UUID": "com.ulanzi.ulanzistudio.diypomodoro",
+  "Name": "Pomodoro",
+  "Version": "1.0.0",
+  "Author": "cherry-terry",
+  "Description": "Bright focus timer for your Ulanzi deck: four timer faces, breaks, sounds and a daily goal. Beta for Ulanzi decks.",
+  "Icon": "static/plugin.png",
+  "Category": "Pomodoro",
+  "CategoryIcon": "static/plugin.png",
+  "CodePath": "plugin/index.js",
+  "Type": "JavaScript",
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Actions": [
+    {
+      "Name": "Timer",
+      "UUID": "com.ulanzi.ulanzistudio.diypomodoro.timer",
+      "Icon": "static/timer.png",
+      "Tooltip": "Pomodoro timer. Tap: start or pause, hold: reset. Dial: turn to add or remove a minute, press to start or pause",
+      "PropertyInspectorPath": "propertyInspector/index.html",
+      "state": 0,
+      "States": [
+        {
+          "Name": "Timer",
+          "Image": "static/timer.png"
+        }
+      ],
+      "SupportedInMultiActions": true,
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Devices": [],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "Session Length",
+      "UUID": "com.ulanzi.ulanzistudio.diypomodoro.length",
+      "Icon": "static/length.png",
+      "Tooltip": "Length of focus, break and rest. Dial: turn to change, press for the next one. Key: tap for the next one",
+      "PropertyInspectorPath": "propertyInspector/index.html",
+      "state": 0,
+      "States": [
+        {
+          "Name": "Session Length",
+          "Image": "static/length.png"
+        }
+      ],
+      "SupportedInMultiActions": false,
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Devices": [],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "Skip",
+      "UUID": "com.ulanzi.ulanzistudio.diypomodoro.skip",
+      "Icon": "static/skip.png",
+      "Tooltip": "Go to the next session: break or focus",
+      "PropertyInspectorPath": "propertyInspector/index.html",
+      "state": 0,
+      "States": [
+        {
+          "Name": "Skip",
+          "Image": "static/skip.png"
+        }
+      ],
+      "SupportedInMultiActions": true,
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad"
+      ],
+      "Devices": []
+    },
+    {
+      "Name": "Today",
+      "UUID": "com.ulanzi.ulanzistudio.diypomodoro.today",
+      "Icon": "static/today.png",
+      "Tooltip": "Focus sessions finished today",
+      "PropertyInspectorPath": "propertyInspector/index.html",
+      "state": 0,
+      "States": [
+        {
+          "Name": "Today",
+          "Image": "static/today.png"
+        }
+      ],
+      "SupportedInMultiActions": false,
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad"
+      ],
+      "Devices": []
+    },
+    {
+      "Name": "Week",
+      "UUID": "com.ulanzi.ulanzistudio.diypomodoro.week",
+      "Icon": "static/week.png",
+      "Tooltip": "Focus sessions of the last 7 days",
+      "PropertyInspectorPath": "propertyInspector/index.html",
+      "state": 0,
+      "States": [
+        {
+          "Name": "Week",
+          "Image": "static/week.png"
+        }
+      ],
+      "SupportedInMultiActions": false,
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad"
+      ],
+      "Devices": []
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --text:#d6d6d6; --sub:#8e8e8e; --field:#3a3a3a; --line:#4a4a4a; --accent:#ff3318; --ok:#3ddc5a; --bad:#ff6b61; --warn:#ffcf6b; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:10px 12px 14px; font:12px/1.45 "Segoe UI", Arial, sans-serif; color:var(--text); background:transparent; }
+  h2 { margin:0; font-size:13px; font-weight:600; }
+  .sub { color:var(--sub); font-size:11px; margin:1px 0 6px; }
+  label.f { display:block; color:var(--sub); margin:10px 0 4px; }
+  select, input[type=text], input[type=password], input[type=number] { width:100%; height:26px; padding:0 6px; color:var(--text); background:var(--field); border:1px solid var(--line); border-radius:4px; font:inherit; }
+  .row2 { display:grid; grid-template-columns:1fr 84px; gap:8px; }
+  .btn { width:100%; height:28px; margin-top:10px; color:#fff; background:var(--accent); border:1px solid var(--accent); border-radius:4px; font:inherit; font-weight:600; cursor:pointer; }
+  .section { margin-top:16px; padding-top:10px; border-top:1px solid var(--line); }
+  .section > summary { cursor:pointer; color:var(--sub); font-size:11px; letter-spacing:.04em; text-transform:uppercase; list-style:none; display:flex; align-items:center; gap:6px; }
+  .section > summary::-webkit-details-marker { display:none; }
+  .status { display:flex; align-items:center; gap:6px; margin-top:8px; }
+  .dot { width:8px; height:8px; border-radius:50%; flex:none; background:var(--sub); }
+  .dot.ok { background:var(--ok); } .dot.bad { background:var(--bad); } .dot.wait { background:var(--warn); }
+  .hint { color:var(--sub); font-size:11px; margin:8px 0 0; }
+  .checks { margin-top:4px; max-height:180px; overflow:auto; border:1px solid var(--line); border-radius:4px; padding:4px 6px; }
+  .checks label { display:flex; align-items:center; gap:6px; margin:3px 0; }
+  .empty { color:var(--sub); margin:6px 0; }
+  .foot { margin-top:18px; padding-top:8px; border-top:1px solid var(--line); color:var(--sub); font-size:11px; display:flex; justify-content:space-between; align-items:center; opacity:.8; }
+  .foot a { color:var(--sub); text-decoration:none; }
+  .foot a:hover { color:var(--text); text-decoration:underline; }
+  button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+  [hidden] { display:none !important; }
+  .faces { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:4px; }
+  .faces button { padding:3px; background:none; border:2px solid transparent; border-radius:10px; color:var(--sub); font:inherit; font-size:11px; cursor:pointer; }
+  .faces img { display:block; width:100%; border-radius:7px; margin-bottom:2px; }
+  .faces button[aria-pressed=true] { border-color:var(--accent); color:var(--text); }
+  .row3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .check { display:flex; align-items:center; gap:6px; margin-top:12px; }
+  input[type=range] { width:100%; margin:4px 0 0; accent-color:var(--accent); }
+  .cycle { display:flex; gap:2px; height:22px; margin-top:12px; }
+  .cycle span { min-width:4px; border-radius:4px; color:#0b0b0b; font-size:11px; font-weight:600; line-height:22px; text-align:center; overflow:hidden; }
+  .c-focus { background:#ff3318; } .c-short { background:#ffd600; } .c-long { background:#ff8a1c; }
+  .legend { display:grid; grid-template-columns:24px 1fr; gap:7px 8px; align-items:center; margin-top:10px; }
+  .legend img { width:20px; height:20px; }
+  .legend b { color:var(--text); font-weight:600; }
+  .dots { display:flex; justify-content:center; align-items:center; gap:3px; width:22px; height:18px; border-radius:4px; background:#ff3318; } .dots i { width:6px; height:6px; border-radius:50%; background:#0b0b0b; } .dots i + i { background:#a81e0c; }
+</style>
+<style>html{background:#2d2d2d}</style>
+</head>
+<body>
+<section>
+  <div data-for="timer">
+    <h2>Timer</h2>
+    <p class="sub">Tap to start or pause. Hold to reset, hold again to go back to the first session. On a dial, turn to add or remove a minute.</p>
+    <label class="f">Look</label>
+    <div class="faces" id="faces"></div>
+    <label class="f" for="label">Session name</label>
+    <select id="label"><option value="icon">Icon</option><option value="text">Text</option></select>
+  </div>
+  <div data-for="length"><h2>Session Length</h2><p class="sub">Turn the dial to change the length, press for the next one: Focus, Break, Rest. The Timer key shows the new length while you turn.</p></div>
+  <div data-for="skip"><h2>Skip</h2><p class="sub">Tap to go to the next session. The colour shows which one it is. A skipped focus session does not count.</p></div>
+  <div data-for="week"><h2>Week</h2><p class="sub">Focus sessions of the last 7 days. The red bar is today, the number is the total. A full bar is your daily goal or your best day.</p></div>
+  <div data-for="today"><h2>Today</h2><p class="sub">Focus sessions you finished today. The count starts again at midnight.</p></div>
+</section>
+<div class="section">
+  <h2>Shared settings</h2>
+  <p class="sub">The same for all Pomodoro keys.</p>
+  <div class="row3">
+    <div><label class="f" for="focus">Focus, min</label><input type="number" id="focus" min="1" max="90"></div>
+    <div><label class="f" for="short">Break, min</label><input type="number" id="short" min="1" max="90"></div>
+    <div><label class="f" for="long">Rest, min</label><input type="number" id="long" min="1" max="90"></div>
+  </div>
+  <div class="row">
+    <div><label class="f" for="every">Rest after, sessions</label><input type="number" id="every" min="2" max="6"></div>
+    <div><label class="f" for="goal">Daily goal, sessions</label><input type="number" id="goal" min="1" max="12"></div>
+  </div>
+  <div class="cycle" id="cycle" aria-hidden="true"></div>
+  <p class="hint" id="cycleText"></p>
+  <label class="check"><input type="checkbox" id="auto"> Start the next session by itself</label>
+  <p class="hint">After Rest the timer waits for a tap, so it does not count sessions while you are away.</p>
+  <div class="row">
+    <div><label class="f" for="sound">End of session</label><select id="sound"><option value="bell">Bell</option><option value="marimba">Marimba</option><option value="beep">Beep</option><option value="off">Off</option></select></div>
+    <div><label class="f" for="volume">Volume</label><input type="range" id="volume" min="5" max="100" step="5"></div>
+  </div>
+  <label class="check"><input type="checkbox" id="keys"> Pop sound on key presses</label>
+  <button class="btn" id="test">Play end of session</button>
+</div>
+<details class="section" id="help" open>
+  <summary>What the key shows</summary>
+  <div class="legend">
+    <img data-icon="focus" alt=""><span><b>Focus</b>, red: time to work</span>
+    <img data-icon="short" alt=""><span><b>Break</b>, yellow: a short break after each focus session</span>
+    <img data-icon="long" alt=""><span><b>Rest</b>, orange: the long break at the end of the cycle</span>
+    <img data-icon="paused" alt=""><span><b>Paused</b>, black key: tap to go on</span>
+    <img data-icon="done" alt=""><span><b>Done</b>, blinking key: tap to start the next session</span>
+    <span class="dots"><i></i><i></i></span><span><b>Dots</b> on the Block look: dark dot = finished focus session, pale = still to do before Rest</span>
+  </div>
+</details>
+<footer class="foot"><span>&copy; 2026 cherry-terry</span><a href="#" id="gh">github.com/cherry-terry</a></footer>
+<script>
+const FACES = { block:'Block', minutes:'Minutes', track:'Track', dial:'Dial' };
+const LABELS = { block:'text', minutes:'text', track:'icon', dial:'icon' };
+const labelOf = face => settings.label || LABELS[face];
+const NUM = ['focus','short','long','every','goal','volume'];
+let ws, uuid, action, kind, settings = {}, cfg = null, previews = {}, icons = {};
+const $ = id => document.getElementById(id);
+function connectElgatoStreamDeckSocket(port, inUUID, registerEvent, info, actionInfo) {
+  uuid = inUUID;
+  try { const a = JSON.parse(actionInfo); action = a.action; settings = (a.payload && a.payload.settings) || {}; } catch (_) {}
+  kind = (action || '').split('.').pop();
+  ws = new WebSocket('ws://127.0.0.1:' + port);
+  ws.onopen = () => { ws.send(JSON.stringify({ event: registerEvent, uuid })); toPlugin({ type:'hello' }); };
+  ws.onmessage = e => {
+    const m = JSON.parse(e.data);
+    if (m.event === 'didReceiveSettings' && m.payload) { settings = m.payload.settings || {}; render(); }
+    if (m.event === 'sendToPropertyInspector' && m.payload && m.payload.type === 'state') { cfg = m.payload.cfg; previews = m.payload.previews; icons = m.payload.icons || {}; render(); }
+  };
+  setup(); render();
+}
+const connectSocket = connectElgatoStreamDeckSocket;
+const toPlugin = payload => ws && ws.readyState === 1 && ws.send(JSON.stringify({ event:'sendToPlugin', action, context: uuid, payload }));
+function saveKey() {
+  ws.send(JSON.stringify({ event:'setSettings', context: uuid, payload: settings }));
+  toPlugin({ type:'settings', settings });
+}
+function saveShared() {
+  if (!cfg) return;
+  NUM.forEach(k => { const el = $(k), v = Math.round(+el.value); if (el.value !== '' && Number.isFinite(v)) cfg[k] = Math.max(+el.min, Math.min(+el.max, v)); el.value = cfg[k]; });
+  cfg.auto = $('auto').checked; cfg.sound = $('sound').value; cfg.keys = $('keys').checked;
+  toPlugin({ type:'config', cfg }); render();
+}
+function setup() {
+  document.querySelectorAll('[data-for]').forEach(el => { el.hidden = el.dataset.for !== kind; });
+  for (const [k, name] of Object.entries(FACES)) {
+    const b = document.createElement('button'), i = document.createElement('img');
+    i.alt = ''; b.dataset.face = k; b.append(i, name);
+    b.addEventListener('click', () => { settings = Object.assign({}, settings, { face: k }); saveKey(); render(); });
+    $('faces').append(b);
+  }
+  $('label').addEventListener('change', () => { settings = Object.assign({}, settings, { label: $('label').value }); saveKey(); render(); });
+  [...NUM, 'auto', 'sound', 'keys'].forEach(k => $(k).addEventListener('change', () => { saveShared(); if (k === 'keys') toPlugin({ type:'testKey' }); }));
+  $('test').addEventListener('click', () => toPlugin({ type:'test' }));
+  $('gh').addEventListener('click', e => { e.preventDefault(); if (ws && ws.readyState === 1) ws.send(JSON.stringify({ event:'openUrl', payload:{ url:'https://github.com/cherry-terry' } })); });
+}
+function render() {
+  document.querySelectorAll('[data-face]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.face === (settings.face || 'block')); if (previews[b.dataset.face]) b.firstChild.src = previews[b.dataset.face][labelOf(b.dataset.face)]; });
+  $('label').value = labelOf(settings.face || 'block');
+  if (!cfg) return;
+  NUM.forEach(k => { if (document.activeElement !== $(k)) $(k).value = cfg[k]; });
+  document.querySelectorAll('[data-icon]').forEach(i => { if (icons[i.dataset.icon]) i.src = icons[i.dataset.icon]; });
+  const parts = []; for (let i = 1; i <= cfg.every; i++) parts.push('focus', i < cfg.every ? 'short' : 'long');
+  $('cycle').innerHTML = parts.map(k => `<span class="c-${k}" style="flex:${cfg[k]} 1 0">${cfg[k]}</span>`).join('');
+  const all = parts.reduce((n, k) => n + cfg[k], 0), h = Math.floor(all / 60), m = all % 60;
+  $('cycleText').textContent = `One cycle: ${cfg.every} focus sessions with breaks, then Rest. ${[h && h + ' h', m && m + ' min'].filter(Boolean).join(' ')} in total.`;
+  $('auto').checked = cfg.auto; $('sound').value = cfg.sound; $('keys').checked = cfg.keys;
+  $('test').disabled = cfg.sound === 'off'; $('volume').disabled = cfg.sound === 'off' && !cfg.keys;
+}
+</script>
+</body>
+</html>

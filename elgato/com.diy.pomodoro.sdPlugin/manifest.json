@@ -1,0 +1,144 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.diy.pomodoro",
+  "Name": "Pomodoro",
+  "Version": "1.0.0.0",
+  "Author": "cherry-terry",
+  "Description": "Bright focus timer for your Stream Deck: four timer faces, breaks, sounds and a daily goal. Beta for Elgato Stream Deck.",
+  "URL": "https://deck.k10pixel.com/?app=pomodoro",
+  "Icon": "static/plugin",
+  "Category": "Pomodoro",
+  "CategoryIcon": "static/category",
+  "CodePath": "plugin/index.js",
+  "SDKVersion": 2,
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Nodejs": {
+    "Version": "24"
+  },
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Actions": [
+    {
+      "Name": "Timer",
+      "UUID": "com.diy.pomodoro.timer",
+      "Icon": "static/list-timer",
+      "Tooltip": "Pomodoro timer. Tap: start or pause, hold: reset. Dial: turn to add or remove a minute, press to start or pause",
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "Icon": "static/list-timer",
+        "layout": "layouts/strip.json",
+        "TriggerDescription": {
+          "Rotate": "Add or remove a minute",
+          "Push": "Start or pause",
+          "Touch": "Start or pause",
+          "LongTouch": "Reset"
+        }
+      },
+      "States": [
+        {
+          "Image": "static/key-timer",
+          "ShowTitle": false
+        }
+      ],
+      "SupportedInMultiActions": true,
+      "UserTitleEnabled": false,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Session Length",
+      "UUID": "com.diy.pomodoro.length",
+      "Icon": "static/list-length",
+      "Tooltip": "Length of focus, break and rest. Dial: turn to change, press for the next one. Key: tap for the next one",
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "Icon": "static/list-length",
+        "layout": "layouts/strip.json",
+        "TriggerDescription": {
+          "Rotate": "Change the length",
+          "Push": "Next one",
+          "Touch": "Next one"
+        }
+      },
+      "States": [
+        {
+          "Image": "static/key-length",
+          "ShowTitle": false
+        }
+      ],
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Skip",
+      "UUID": "com.diy.pomodoro.skip",
+      "Icon": "static/list-skip",
+      "Tooltip": "Go to the next session: break or focus",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "static/key-skip",
+          "ShowTitle": false
+        }
+      ],
+      "SupportedInMultiActions": true,
+      "UserTitleEnabled": false,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Today",
+      "UUID": "com.diy.pomodoro.today",
+      "Icon": "static/list-today",
+      "Tooltip": "Focus sessions finished today",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "static/key-today",
+          "ShowTitle": false
+        }
+      ],
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Week",
+      "UUID": "com.diy.pomodoro.week",
+      "Icon": "static/list-week",
+      "Tooltip": "Focus sessions of the last 7 days",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "static/key-week",
+          "ShowTitle": false
+        }
+      ],
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    }
+  ]
+}
