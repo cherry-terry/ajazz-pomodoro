@@ -1,6 +1,6 @@
 <div align="center">
 
-<!-- Banner goes here: ![Social banner](screenshots/pomodoro-social-banner.jpg) -->
+![Social banner](screenshots/pomodoro-social-banner.jpg)
 
 # 🍅 Pomodoro
 
