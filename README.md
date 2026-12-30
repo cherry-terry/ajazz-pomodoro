@@ -6,12 +6,13 @@
 
 **A bright focus timer on your Stream Dock keys and knobs: work, take a break, repeat, without a window on the screen**
 
-Works with Ajazz AKP03E and Stream Dock. There are also versions for [Elgato Stream Deck](elgato) and [Ulanzi decks](ulanzi), both in beta.
+Made for the Ajazz AKP03E. Also for MiraBox, VSDinside and [Fifine AmpliGame D6](#no-knobs-on-your-device), which use the same app. There are also versions for [Elgato Stream Deck](elgato) and [Ulanzi decks](ulanzi), both in beta.
 
 [![Download](https://img.shields.io/badge/⬇_Download-ZIP-2ecc71?style=for-the-badge)](https://github.com/cherry-terry/ajazz-pomodoro/releases/latest)
 [![Live demo](https://img.shields.io/badge/▶_Live_demo-deck.k10pixel.com-f3fe39?style=for-the-badge)](https://deck.k10pixel.com/?app=pomodoro)
 [![Downloads](https://img.shields.io/github/downloads/cherry-terry/ajazz-pomodoro/total?style=for-the-badge&label=downloads&color=2ecc71)](https://github.com/cherry-terry/ajazz-pomodoro/releases)
 [![Report a problem](https://img.shields.io/badge/Report_a_problem-GitHub-ff6b5e?style=for-the-badge)](https://github.com/cherry-terry/ajazz-pomodoro/issues/new)
+[<img src="screenshots/fifine.png" height="28" alt="Fifine AmpliGame D6">](#no-knobs-on-your-device)
 
 ![Device](https://img.shields.io/badge/device-Ajazz_AKP03E_%7C_any_Stream_Dock-3ddc84)
 ![Platform](https://img.shields.io/badge/platform-Windows_10%2F11-0078d4)
@@ -49,14 +50,22 @@ The dots on the **Today** key are different: they show today's finished sessions
 |---|---|---|
 | Ajazz AKP03E | [Pomodoro-v1.0.0.zip](https://github.com/cherry-terry/ajazz-pomodoro/releases/latest/download/Pomodoro-v1.0.0.zip) | ✅ Tested: keys and knobs |
 | Other Ajazz, MiraBox and VSDinside devices with the Stream Dock app | [Pomodoro-v1.0.0.zip](https://github.com/cherry-terry/ajazz-pomodoro/releases/latest/download/Pomodoro-v1.0.0.zip) | 🟡 Should work, not tested |
+| Fifine AmpliGame D6 with the fifine Control Deck app | [Pomodoro-v1.0.0.zip](https://github.com/cherry-terry/ajazz-pomodoro/releases/latest/download/Pomodoro-v1.0.0.zip) | 🟡 Should work, not tested. No knobs |
 | Elgato Stream Deck, Stream Deck + with its touch strip | [com.diy.pomodoro.streamDeckPlugin](https://github.com/cherry-terry/ajazz-pomodoro/releases/latest/download/com.diy.pomodoro.streamDeckPlugin) | 🧪 Beta, not tested on a device |
 | Ulanzi D200, D200H, D200X, Dial | [Pomodoro-Ulanzi-beta.zip](https://github.com/cherry-terry/ajazz-pomodoro/releases/latest/download/Pomodoro-Ulanzi-beta.zip) | 🧪 Beta, not tested on a device |
 
-On a device without knobs everything works from the keys, and lengths can be set in the settings.
+### No knobs on your device?
+
+Start, pause, reset, skip and the statistics all work from keys. Only these need a knob:
+
+| What you want | With a knob | With keys only |
+|---|---|---|
+| Add or remove a minute while the timer runs | Turn **Timer** | Not available |
+| Change the length of a session | Turn **Session Length** | In the settings of any Pomodoro key |
 
 ## 📦 Installation
 
-### Ajazz, MiraBox and VSDinside
+### Ajazz, MiraBox, VSDinside and Fifine
 
 > [!IMPORTANT]
 > Quit Stream Dock completely, including the tray icon, before copying files.
@@ -66,6 +75,8 @@ On a device without knobs everything works from the keys, and lengths can be set
    `%APPDATA%\HotSpot\StreamDock\plugins\`
 3. Start Stream Dock.
 4. Drag actions from the **Pomodoro** category onto your keys and knobs.
+
+On a Fifine D6 the app is called **fifine Control Deck** (3.10.188 or newer). The folder and the steps are the same.
 
 ### Elgato Stream Deck (beta)
 
@@ -133,7 +144,7 @@ python3 -m ziglang cc -target x86_64-windows-gnu -Os -s -municode -o pomosound.e
 
 ## 💻 Requirements
 
-Windows 10 or 11, and Stream Dock 3.10 or newer, Stream Deck 7.1 or newer, or Ulanzi Studio. No admin rights, no account, and nothing is sent to the internet.
+Windows 10 or 11, and Stream Dock or fifine Control Deck 3.10.188 or newer, Stream Deck 7.1 or newer, or Ulanzi Studio. No admin rights, no account, and nothing is sent to the internet.
 
 ## 🌐 More plugins
 
