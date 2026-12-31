@@ -106,7 +106,7 @@
   "Category": "Pomodoro",
   "CodePathWin": "plugin/index.js",
   "Description": "Bright focus timer for your Stream Dock: four timer faces, breaks, sounds and a daily goal",
-  "Version": "1.0.0",
+  "Version": "1.0.1",
   "URL": "https://github.com/cherry-terry",
   "OS": [
     {

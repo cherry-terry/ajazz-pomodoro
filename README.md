@@ -47,9 +47,9 @@ The dots on the **Today** key are different: they show today's finished sessions
 
 | Device | Download | Status |
 |---|---|---|
-| Ajazz AKP03E | [Pomodoro-v1.0.0.zip](https://github.com/cherry-terry/ajazz-pomodoro/releases/latest/download/Pomodoro-v1.0.0.zip) | ✅ Tested: keys and knobs |
-| Other Ajazz, MiraBox and VSDinside devices with the Stream Dock app | [Pomodoro-v1.0.0.zip](https://github.com/cherry-terry/ajazz-pomodoro/releases/latest/download/Pomodoro-v1.0.0.zip) | 🟡 Should work, not tested |
-| Fifine AmpliGame D6 with the fifine Control Deck app | [Pomodoro-v1.0.0.zip](https://github.com/cherry-terry/ajazz-pomodoro/releases/latest/download/Pomodoro-v1.0.0.zip) | 🟡 Should work, not tested. No knobs |
+| Ajazz AKP03E | [Pomodoro-v1.0.1.zip](https://github.com/cherry-terry/ajazz-pomodoro/releases/latest/download/Pomodoro-v1.0.1.zip) | ✅ Tested: keys and knobs |
+| Other Ajazz, MiraBox and VSDinside devices with the Stream Dock app | [Pomodoro-v1.0.1.zip](https://github.com/cherry-terry/ajazz-pomodoro/releases/latest/download/Pomodoro-v1.0.1.zip) | 🟡 Should work, not tested |
+| Fifine AmpliGame D6 with the fifine Control Deck app | [Pomodoro-v1.0.1.zip](https://github.com/cherry-terry/ajazz-pomodoro/releases/latest/download/Pomodoro-v1.0.1.zip) | 🟡 Should work, not tested. No knobs |
 | Elgato Stream Deck, Stream Deck + with its touch strip | [com.diy.pomodoro.streamDeckPlugin](https://github.com/cherry-terry/ajazz-pomodoro/releases/latest/download/com.diy.pomodoro.streamDeckPlugin) | 🧪 Beta, not tested on a device |
 | Ulanzi D200, D200H, D200X, Dial | [Pomodoro-Ulanzi-beta.zip](https://github.com/cherry-terry/ajazz-pomodoro/releases/latest/download/Pomodoro-Ulanzi-beta.zip) | 🧪 Beta, not tested on a device |
 

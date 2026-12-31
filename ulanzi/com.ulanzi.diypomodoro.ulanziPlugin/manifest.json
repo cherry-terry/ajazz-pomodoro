@@ -1,7 +1,7 @@
 {
   "UUID": "com.ulanzi.ulanzistudio.diypomodoro",
   "Name": "Pomodoro",
-  "Version": "1.0.0",
+  "Version": "1.0.1",
   "Author": "cherry-terry",
   "Description": "Bright focus timer for your Ulanzi deck: four timer faces, breaks, sounds and a daily goal. Beta for Ulanzi decks.",
   "Icon": "static/plugin.png",
