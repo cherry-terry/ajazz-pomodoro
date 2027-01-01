@@ -4,7 +4,7 @@
   "Name": "Pomodoro",
   "Version": "1.0.1.0",
   "Author": "cherry-terry",
-  "Description": "Bright focus timer for your Stream Deck: four timer faces, breaks, sounds and a daily goal. Beta for Elgato Stream Deck.",
+  "Description": "Bright focus timer for your Stream Deck: four timer faces, breaks, sounds and a daily goal.",
   "URL": "https://deck.k10pixel.com/?app=pomodoro",
   "Icon": "static/plugin",
   "Category": "Pomodoro",

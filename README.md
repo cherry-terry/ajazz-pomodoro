@@ -6,7 +6,7 @@
 
 **A bright focus timer on your Stream Dock keys and knobs: work, take a break, repeat, without a window on the screen**
 
-Made for the Ajazz AKP03E. Also for MiraBox, VSDinside and [Fifine AmpliGame D6](#no-knobs-on-your-device), which use the same app. There are also versions for [Elgato Stream Deck](elgato) and [Ulanzi decks](ulanzi), both in beta.
+Made for the Ajazz AKP03E. Also for MiraBox, VSDinside and [Fifine AmpliGame D6](#no-knobs-on-your-device), which use the same app. There are also versions for [Elgato Stream Deck](elgato) and, in beta, for [Ulanzi decks](ulanzi).
 
 [![Download](https://img.shields.io/badge/⬇_Download-ZIP-2ecc71?style=for-the-badge)](https://github.com/cherry-terry/ajazz-pomodoro/releases/latest)
 [![Live demo](https://img.shields.io/badge/▶_Live_demo-deck.k10pixel.com-f3fe39?style=for-the-badge)](https://deck.k10pixel.com/?app=pomodoro)
@@ -16,7 +16,7 @@ Made for the Ajazz AKP03E. Also for MiraBox, VSDinside and [Fifine AmpliGame D6]
 ![Device](https://img.shields.io/badge/device-Ajazz_AKP03E_%7C_any_Stream_Dock-3ddc84)
 ![Platform](https://img.shields.io/badge/platform-Windows_10%2F11-0078d4)
 ![No admin](https://img.shields.io/badge/admin_rights-not_needed-3ddc84)
-[![Elgato](https://img.shields.io/badge/Elgato_Stream_Deck-beta-f3fe39)](elgato)
+[![Elgato](https://img.shields.io/badge/Elgato_Stream_Deck-supported-3ddc84)](elgato)
 [![Ulanzi](https://img.shields.io/badge/Ulanzi-beta-f3fe39)](ulanzi)
 ![License](https://img.shields.io/github/license/cherry-terry/ajazz-pomodoro)
 
@@ -50,7 +50,7 @@ The dots on the **Today** key are different: they show today's finished sessions
 | Ajazz AKP03E | [Pomodoro-v1.0.1.zip](https://github.com/cherry-terry/ajazz-pomodoro/releases/latest/download/Pomodoro-v1.0.1.zip) | ✅ Tested: keys and knobs |
 | Other Ajazz, MiraBox and VSDinside devices with the Stream Dock app | [Pomodoro-v1.0.1.zip](https://github.com/cherry-terry/ajazz-pomodoro/releases/latest/download/Pomodoro-v1.0.1.zip) | 🟡 Should work, not tested |
 | Fifine AmpliGame D6 with the fifine Control Deck app | [Pomodoro-v1.0.1.zip](https://github.com/cherry-terry/ajazz-pomodoro/releases/latest/download/Pomodoro-v1.0.1.zip) | 🟡 Should work, not tested. No knobs |
-| Elgato Stream Deck, Stream Deck + with its touch strip | [com.diy.pomodoro.streamDeckPlugin](https://github.com/cherry-terry/ajazz-pomodoro/releases/latest/download/com.diy.pomodoro.streamDeckPlugin) | 🧪 Beta, not tested on a device |
+| Elgato Stream Deck, Stream Deck + with its touch strip | [com.diy.pomodoro.streamDeckPlugin](https://github.com/cherry-terry/ajazz-pomodoro/releases/latest/download/com.diy.pomodoro.streamDeckPlugin) | ✅ Tested with Stream Deck Mobile |
 | Ulanzi D200, D200H, D200X, Dial | [Pomodoro-Ulanzi-beta.zip](https://github.com/cherry-terry/ajazz-pomodoro/releases/latest/download/Pomodoro-Ulanzi-beta.zip) | 🧪 Beta, not tested on a device |
 
 ### No knobs on your device?
@@ -77,7 +77,7 @@ Start, pause, reset, skip and the statistics all work from keys. Only these need
 
 On a Fifine D6 the app is called **fifine Control Deck** (3.10.188 or newer). The folder and the steps are the same.
 
-### Elgato Stream Deck (beta)
+### Elgato Stream Deck
 
 1. Download [com.diy.pomodoro.streamDeckPlugin](https://github.com/cherry-terry/ajazz-pomodoro/releases/latest/download/com.diy.pomodoro.streamDeckPlugin).
 2. Double-click the file and confirm the installation in the Stream Deck app.
@@ -95,7 +95,7 @@ Needs Windows and the Stream Deck app 7.1 or newer.
    `%APPDATA%\Ulanzi\UlanziDeck\Plugins\`
 4. Start Ulanzi Studio and drag actions from the **Pomodoro** category onto your keys or dials.
 
-Both beta versions were tested on simulated devices only. If something does not work, please [open an issue](https://github.com/cherry-terry/ajazz-pomodoro/issues/new).
+The Ulanzi version was tested on a simulated device only. If something does not work, please [open an issue](https://github.com/cherry-terry/ajazz-pomodoro/issues/new).
 
 ## 🎮 Actions
 
